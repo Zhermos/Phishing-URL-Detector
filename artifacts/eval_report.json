@@ -1,0 +1,873 @@
+{
+  "generated_at": "2026-12-31T14:08:27Z",
+  "model_version": "1.3.0",
+  "selected_ablation_config": "lexical_plus_char_ngram",
+  "enabled_groups": [
+    "host_domain",
+    "char_entropy",
+    "keyword_brand",
+    "path_security",
+    "path_query",
+    "char_ngram"
+  ],
+  "feature_count": 47,
+  "feature_schema_hash": "af01ae60be4f37ba5dbb5f8b2605e7c017bc089058b134874d6ae4d54b25e5c9",
+  "decision_threshold": 0.645,
+  "risk_tiers": {
+    "low_max": 0.3547,
+    "medium_max": 0.775
+  },
+  "calibration": {
+    "method": "platt",
+    "a": 0.967425,
+    "b": 0.075925
+  },
+  "artifact_metrics": {
+    "model_file": "artifacts/model.txt",
+    "ngram_weights_file": "artifacts/ngram_weights.npz",
+    "model_size_bytes": 823353,
+    "model_size_mb": 0.7852,
+    "ngram_size_bytes": 489645,
+    "ngram_size_mb": 0.467,
+    "total_artifact_size_bytes": 1312998,
+    "total_artifact_size_mb": 1.2522,
+    "meets_25mb_gate": true,
+    "meets_10mb_stretch_goal": true,
+    "meets_5mb_compact_goal": true,
+    "num_trees": 256
+  },
+  "dataset_provenance": {
+    "source": "sid321axn/malicious-urls-dataset",
+    "license": "Kaggle Community / Public Research Dataset (CC0 / Public Domain per Kaggle card)",
+    "input_filename": "malicious_phish.csv",
+    "input_sha256": "d83ce942075dd63ed4d11560cfdcd9d512caa3d680e292f22cab484e8f074d01",
+    "raw_total_rows": 651191,
+    "raw_type_counts": {
+      "benign": 428103,
+      "defacement": 96457,
+      "phishing": 94111,
+      "malware": 32520
+    },
+    "excluded_classes": [
+      "defacement",
+      "malware"
+    ],
+    "post_filter_rows": 522214,
+    "invalid_rows_dropped": 115,
+    "conflict_urls_dropped": 4041,
+    "conflict_rows_dropped": 8240,
+    "duplicate_rows_dropped": 1847,
+    "final_unique_rows": 512012,
+    "final_unique_groups": 152718
+  },
+  "split_integrity": {
+    "grouped_split_overlap_assertions": {
+      "train_val_overlap_groups": 0,
+      "train_test_overlap_groups": 0,
+      "val_test_overlap_groups": 0,
+      "all_zero": true
+    },
+    "random_split_leakage_stats": {
+      "train_test_overlapping_groups": 14539,
+      "leaked_test_rows": 57406,
+      "leaked_test_row_pct": 74.75
+    },
+    "grouped_splits": {
+      "train": {
+        "rows": 358408,
+        "phishing": 62944,
+        "benign": 295464,
+        "phishing_rate": 0.175621,
+        "unique_groups": 106912
+      },
+      "val": {
+        "rows": 76802,
+        "phishing": 13368,
+        "benign": 63434,
+        "phishing_rate": 0.174058,
+        "unique_groups": 22902
+      },
+      "test": {
+        "rows": 76802,
+        "phishing": 12640,
+        "benign": 64162,
+        "phishing_rate": 0.164579,
+        "unique_groups": 22904
+      }
+    }
+  },
+  "grouped_test_metrics": {
+    "pr_auc": 0.838847,
+    "roc_auc": 0.953234,
+    "f1": 0.715575,
+    "precision": 0.843757,
+    "recall": 0.621203,
+    "fpr": 0.022661,
+    "recall_at_1pct_fpr": 0.530142,
+    "recall_at_5pct_fpr": 0.728481,
+    "brier_score": 0.059549,
+    "ece": 0.015347,
+    "log_loss": 0.194074,
+    "confusion_matrix": {
+      "tn": 62708,
+      "fp": 1454,
+      "fn": 4788,
+      "tp": 7852
+    }
+  },
+  "grouped_val_metrics": {
+    "pr_auc": 0.844141,
+    "roc_auc": 0.952689,
+    "f1": 0.703526,
+    "precision": 0.862668,
+    "recall": 0.593956,
+    "fpr": 0.019926,
+    "recall_at_1pct_fpr": 0.487507,
+    "recall_at_5pct_fpr": 0.745736,
+    "brier_score": 0.059959,
+    "ece": 0.008339,
+    "log_loss": 0.198323,
+    "confusion_matrix": {
+      "tn": 62170,
+      "fp": 1264,
+      "fn": 5428,
+      "tp": 7940
+    }
+  },
+  "random_split_comparison": {
+    "lgbm_random_test": {
+      "pr_auc": 0.935303,
+      "roc_auc": 0.982197,
+      "f1": 0.850424,
+      "precision": 0.897934,
+      "recall": 0.807689,
+      "fpr": 0.019304,
+      "recall_at_1pct_fpr": 0.730345,
+      "recall_at_5pct_fpr": 0.907592,
+      "brier_score": 0.036184,
+      "ece": 0.002296,
+      "log_loss": 0.123525,
+      "confusion_matrix": {
+        "tn": 62234,
+        "fp": 1225,
+        "fn": 2566,
+        "tp": 10777
+      }
+    },
+    "lgbm_grouped_test": {
+      "pr_auc": 0.838847,
+      "roc_auc": 0.953234,
+      "f1": 0.715575,
+      "precision": 0.843757,
+      "recall": 0.621203,
+      "fpr": 0.022661,
+      "recall_at_1pct_fpr": 0.530142,
+      "recall_at_5pct_fpr": 0.728481,
+      "brier_score": 0.059549,
+      "ece": 0.015347,
+      "log_loss": 0.194074,
+      "confusion_matrix": {
+        "tn": 62708,
+        "fp": 1454,
+        "fn": 4788,
+        "tp": 7852
+      }
+    },
+    "pr_auc_inflation_delta": 0.096456,
+    "f1_inflation_delta": 0.134849
+  },
+  "baseline_comparison": {
+    "tfidf_logreg_grouped_test": {
+      "pr_auc": 0.811303,
+      "roc_auc": 0.940207,
+      "f1": 0.675746,
+      "precision": 0.862531,
+      "recall": 0.555459,
+      "fpr": 0.01744,
+      "recall_at_1pct_fpr": 0.473259,
+      "recall_at_5pct_fpr": 0.724684,
+      "brier_score": 0.063846,
+      "ece": 0.026032,
+      "log_loss": 0.217612,
+      "confusion_matrix": {
+        "tn": 63043,
+        "fp": 1119,
+        "fn": 5619,
+        "tp": 7021
+      }
+    },
+    "lgbm_grouped_test": {
+      "pr_auc": 0.838847,
+      "roc_auc": 0.953234,
+      "f1": 0.715575,
+      "precision": 0.843757,
+      "recall": 0.621203,
+      "fpr": 0.022661,
+      "recall_at_1pct_fpr": 0.530142,
+      "recall_at_5pct_fpr": 0.728481,
+      "brier_score": 0.059549,
+      "ece": 0.015347,
+      "log_loss": 0.194074,
+      "confusion_matrix": {
+        "tn": 62708,
+        "fp": 1454,
+        "fn": 4788,
+        "tp": 7852
+      }
+    },
+    "baseline_model_name": "TF-IDF Char N-Grams (3-5, 20k) + Logistic Regression"
+  },
+  "ablation_table": [
+    {
+      "config": "host_domain_only",
+      "enabled_groups": [
+        "host_domain"
+      ],
+      "path_propensity_reweighted": false,
+      "num_features": 17,
+      "best_iteration": 40,
+      "val_decision_threshold": 0.43,
+      "val_pr_auc": 0.287414,
+      "val_f1": 0.115985,
+      "val_fpr": 0.011019,
+      "val_recall_at_1pct_fpr": 0.061864,
+      "val_recall_at_5pct_fpr": 0.145572,
+      "sanity_benign_fpr": 0.02,
+      "sanity_phishing_tpr": 0.6
+    },
+    {
+      "config": "host_lexical_no_path",
+      "enabled_groups": [
+        "host_domain",
+        "char_entropy",
+        "keyword_brand"
+      ],
+      "path_propensity_reweighted": false,
+      "num_features": 29,
+      "best_iteration": 110,
+      "val_decision_threshold": 0.425,
+      "val_pr_auc": 0.349121,
+      "val_f1": 0.218597,
+      "val_fpr": 0.019091,
+      "val_recall_at_1pct_fpr": 0.103755,
+      "val_recall_at_5pct_fpr": 0.169958,
+      "sanity_benign_fpr": 0.04,
+      "sanity_phishing_tpr": 1.0
+    },
+    {
+      "config": "lexical_only_all",
+      "enabled_groups": [
+        "host_domain",
+        "char_entropy",
+        "keyword_brand",
+        "path_security",
+        "path_query"
+      ],
+      "path_propensity_reweighted": false,
+      "num_features": 45,
+      "best_iteration": 225,
+      "val_decision_threshold": 0.49,
+      "val_pr_auc": 0.544065,
+      "val_f1": 0.345855,
+      "val_fpr": 0.019374,
+      "val_recall_at_1pct_fpr": 0.166442,
+      "val_recall_at_5pct_fpr": 0.358767,
+      "sanity_benign_fpr": 0.02,
+      "sanity_phishing_tpr": 0.68
+    },
+    {
+      "config": "lexical_plus_char_ngram",
+      "enabled_groups": [
+        "host_domain",
+        "char_entropy",
+        "keyword_brand",
+        "path_security",
+        "path_query",
+        "char_ngram"
+      ],
+      "path_propensity_reweighted": false,
+      "num_features": 47,
+      "best_iteration": 256,
+      "val_decision_threshold": 0.635,
+      "val_pr_auc": 0.844141,
+      "val_f1": 0.702131,
+      "val_fpr": 0.019642,
+      "val_recall_at_1pct_fpr": 0.487507,
+      "val_recall_at_5pct_fpr": 0.745736,
+      "sanity_benign_fpr": 0.08,
+      "sanity_phishing_tpr": 0.92
+    },
+    {
+      "config": "lexical_plus_char_ngram_reweighted",
+      "enabled_groups": [
+        "host_domain",
+        "char_entropy",
+        "keyword_brand",
+        "path_security",
+        "path_query",
+        "char_ngram"
+      ],
+      "path_propensity_reweighted": true,
+      "num_features": 47,
+      "best_iteration": 50,
+      "val_decision_threshold": 0.575,
+      "val_pr_auc": 0.818976,
+      "val_f1": 0.663588,
+      "val_fpr": 0.019627,
+      "val_recall_at_1pct_fpr": 0.454369,
+      "val_recall_at_5pct_fpr": 0.701975,
+      "sanity_benign_fpr": 0.1,
+      "sanity_phishing_tpr": 0.8
+    }
+  ],
+  "calibration_comparison_val": {
+    "raw": {
+      "brier_score": 0.06013,
+      "ece": 0.009038,
+      "log_loss": 0.198743
+    },
+    "platt": {
+      "a": 0.967425,
+      "b": 0.075925,
+      "brier_score": 0.059959,
+      "ece": 0.008337,
+      "log_loss": 0.198323
+    },
+    "selected_method": "platt"
+  },
+  "pr_curve_grouped_test": [
+    {
+      "recall": 1.0,
+      "precision": 0.1646,
+      "threshold": 0.0001
+    },
+    {
+      "recall": 1.0,
+      "precision": 0.1696,
+      "threshold": 0.0007
+    },
+    {
+      "recall": 0.9999,
+      "precision": 0.1746,
+      "threshold": 0.0009
+    },
+    {
+      "recall": 0.9999,
+      "precision": 0.1793,
+      "threshold": 0.0011
+    },
+    {
+      "recall": 0.9999,
+      "precision": 0.1836,
+      "threshold": 0.0013
+    },
+    {
+      "recall": 0.9999,
+      "precision": 0.1877,
+      "threshold": 0.0015
+    },
+    {
+      "recall": 0.9999,
+      "precision": 0.1915,
+      "threshold": 0.0017
+    },
+    {
+      "recall": 0.9998,
+      "precision": 0.1955,
+      "threshold": 0.0019
+    },
+    {
+      "recall": 0.9998,
+      "precision": 0.1996,
+      "threshold": 0.0022
+    },
+    {
+      "recall": 0.9998,
+      "precision": 0.2036,
+      "threshold": 0.0024
+    },
+    {
+      "recall": 0.9998,
+      "precision": 0.2078,
+      "threshold": 0.0027
+    },
+    {
+      "recall": 0.9998,
+      "precision": 0.2123,
+      "threshold": 0.003
+    },
+    {
+      "recall": 0.9997,
+      "precision": 0.2169,
+      "threshold": 0.0035
+    },
+    {
+      "recall": 0.9992,
+      "precision": 0.2215,
+      "threshold": 0.0039
+    },
+    {
+      "recall": 0.9991,
+      "precision": 0.2264,
+      "threshold": 0.0044
+    },
+    {
+      "recall": 0.9989,
+      "precision": 0.2317,
+      "threshold": 0.005
+    },
+    {
+      "recall": 0.9986,
+      "precision": 0.2369,
+      "threshold": 0.0056
+    },
+    {
+      "recall": 0.9982,
+      "precision": 0.2423,
+      "threshold": 0.0063
+    },
+    {
+      "recall": 0.9979,
+      "precision": 0.2479,
+      "threshold": 0.007
+    },
+    {
+      "recall": 0.9975,
+      "precision": 0.2542,
+      "threshold": 0.0077
+    },
+    {
+      "recall": 0.9968,
+      "precision": 0.2605,
+      "threshold": 0.0085
+    },
+    {
+      "recall": 0.9958,
+      "precision": 0.2673,
+      "threshold": 0.0095
+    },
+    {
+      "recall": 0.9953,
+      "precision": 0.2743,
+      "threshold": 0.0106
+    },
+    {
+      "recall": 0.9942,
+      "precision": 0.2817,
+      "threshold": 0.0118
+    },
+    {
+      "recall": 0.9926,
+      "precision": 0.2892,
+      "threshold": 0.0133
+    },
+    {
+      "recall": 0.9912,
+      "precision": 0.2975,
+      "threshold": 0.0149
+    },
+    {
+      "recall": 0.9888,
+      "precision": 0.3061,
+      "threshold": 0.0166
+    },
+    {
+      "recall": 0.9879,
+      "precision": 0.3157,
+      "threshold": 0.0187
+    },
+    {
+      "recall": 0.9869,
+      "precision": 0.3261,
+      "threshold": 0.0211
+    },
+    {
+      "recall": 0.9857,
+      "precision": 0.3372,
+      "threshold": 0.0236
+    },
+    {
+      "recall": 0.9843,
+      "precision": 0.3488,
+      "threshold": 0.0267
+    },
+    {
+      "recall": 0.9823,
+      "precision": 0.3608,
+      "threshold": 0.03
+    },
+    {
+      "recall": 0.98,
+      "precision": 0.374,
+      "threshold": 0.0338
+    },
+    {
+      "recall": 0.9771,
+      "precision": 0.3879,
+      "threshold": 0.0387
+    },
+    {
+      "recall": 0.9743,
+      "precision": 0.4034,
+      "threshold": 0.044
+    },
+    {
+      "recall": 0.97,
+      "precision": 0.4184,
+      "threshold": 0.0503
+    },
+    {
+      "recall": 0.9654,
+      "precision": 0.4352,
+      "threshold": 0.0575
+    },
+    {
+      "recall": 0.9589,
+      "precision": 0.4522,
+      "threshold": 0.0664
+    },
+    {
+      "recall": 0.9509,
+      "precision": 0.4695,
+      "threshold": 0.0778
+    },
+    {
+      "recall": 0.9416,
+      "precision": 0.4879,
+      "threshold": 0.0906
+    },
+    {
+      "recall": 0.931,
+      "precision": 0.5077,
+      "threshold": 0.1069
+    },
+    {
+      "recall": 0.9174,
+      "precision": 0.5279,
+      "threshold": 0.1261
+    },
+    {
+      "recall": 0.9035,
+      "precision": 0.5497,
+      "threshold": 0.1512
+    },
+    {
+      "recall": 0.8867,
+      "precision": 0.5712,
+      "threshold": 0.1795
+    },
+    {
+      "recall": 0.8704,
+      "precision": 0.5957,
+      "threshold": 0.2137
+    },
+    {
+      "recall": 0.8503,
+      "precision": 0.6218,
+      "threshold": 0.254
+    },
+    {
+      "recall": 0.8248,
+      "precision": 0.6469,
+      "threshold": 0.3016
+    },
+    {
+      "recall": 0.7968,
+      "precision": 0.6751,
+      "threshold": 0.3564
+    },
+    {
+      "recall": 0.762,
+      "precision": 0.7088,
+      "threshold": 0.4168
+    },
+    {
+      "recall": 0.723,
+      "precision": 0.7459,
+      "threshold": 0.4835
+    },
+    {
+      "recall": 0.6789,
+      "precision": 0.7901,
+      "threshold": 0.5589
+    },
+    {
+      "recall": 0.6267,
+      "precision": 0.8377,
+      "threshold": 0.6373
+    },
+    {
+      "recall": 0.5678,
+      "precision": 0.8819,
+      "threshold": 0.7123
+    },
+    {
+      "recall": 0.5027,
+      "precision": 0.9231,
+      "threshold": 0.7842
+    },
+    {
+      "recall": 0.4297,
+      "precision": 0.9492,
+      "threshold": 0.8463
+    },
+    {
+      "recall": 0.3496,
+      "precision": 0.9704,
+      "threshold": 0.9026
+    },
+    {
+      "recall": 0.2674,
+      "precision": 0.986,
+      "threshold": 0.9461
+    },
+    {
+      "recall": 0.1793,
+      "precision": 0.9926,
+      "threshold": 0.9738
+    },
+    {
+      "recall": 0.0913,
+      "precision": 0.9983,
+      "threshold": 0.9873
+    },
+    {
+      "recall": 0.0,
+      "precision": 1.0,
+      "threshold": 1.0
+    }
+  ],
+  "reliability_bins_grouped_test": [
+    {
+      "bin_label": "0.0-0.1",
+      "mean_predicted": 0.0174,
+      "fraction_positive": 0.0156,
+      "count": 53146
+    },
+    {
+      "bin_label": "0.1-0.2",
+      "mean_predicted": 0.1433,
+      "fraction_positive": 0.1529,
+      "count": 4760
+    },
+    {
+      "bin_label": "0.2-0.3",
+      "mean_predicted": 0.247,
+      "fraction_positive": 0.2345,
+      "count": 2738
+    },
+    {
+      "bin_label": "0.3-0.4",
+      "mean_predicted": 0.3504,
+      "fraction_positive": 0.3063,
+      "count": 2210
+    },
+    {
+      "bin_label": "0.4-0.5",
+      "mean_predicted": 0.4477,
+      "fraction_positive": 0.3742,
+      "count": 1983
+    },
+    {
+      "bin_label": "0.5-0.6",
+      "mean_predicted": 0.5488,
+      "fraction_positive": 0.4185,
+      "count": 1804
+    },
+    {
+      "bin_label": "0.6-0.7",
+      "mean_predicted": 0.6473,
+      "fraction_positive": 0.5398,
+      "count": 1760
+    },
+    {
+      "bin_label": "0.7-0.8",
+      "mean_predicted": 0.7495,
+      "fraction_positive": 0.6574,
+      "count": 1833
+    },
+    {
+      "bin_label": "0.8-0.9",
+      "mean_predicted": 0.8521,
+      "fraction_positive": 0.8363,
+      "count": 1943
+    },
+    {
+      "bin_label": "0.9-1.0",
+      "mean_predicted": 0.9639,
+      "fraction_positive": 0.9702,
+      "count": 4625
+    }
+  ],
+  "sanity_benchmark": {
+    "n_benign": 50,
+    "n_phishing": 25,
+    "benign_false_positives": 4,
+    "benign_fpr": {
+      "rate": 0.08,
+      "ci_low": 0.0315,
+      "ci_high": 0.1884
+    },
+    "phishing_true_positives": 23,
+    "phishing_tpr": {
+      "rate": 0.92,
+      "ci_low": 0.7503,
+      "ci_high": 0.9778
+    },
+    "category_breakdown": [
+      {
+        "category": "abused_free_hosting",
+        "total": 8,
+        "correct": 8,
+        "accuracy": 1.0
+      },
+      {
+        "category": "developer_docs",
+        "total": 11,
+        "correct": 8,
+        "accuracy": 0.7273
+      },
+      {
+        "category": "global_brand_impersonation",
+        "total": 2,
+        "correct": 2,
+        "accuracy": 1.0
+      },
+      {
+        "category": "ip_and_port",
+        "total": 2,
+        "correct": 2,
+        "accuracy": 1.0
+      },
+      {
+        "category": "modern_saas",
+        "total": 8,
+        "correct": 8,
+        "accuracy": 1.0
+      },
+      {
+        "category": "oauth_redirect",
+        "total": 3,
+        "correct": 3,
+        "accuracy": 1.0
+      },
+      {
+        "category": "punycode_homograph",
+        "total": 1,
+        "correct": 1,
+        "accuracy": 1.0
+      },
+      {
+        "category": "redirect_obfuscation",
+        "total": 1,
+        "correct": 1,
+        "accuracy": 1.0
+      },
+      {
+        "category": "subdomain_spoofing",
+        "total": 3,
+        "correct": 3,
+        "accuracy": 1.0
+      },
+      {
+        "category": "thai_banking",
+        "total": 7,
+        "correct": 7,
+        "accuracy": 1.0
+      },
+      {
+        "category": "thai_brand_impersonation",
+        "total": 7,
+        "correct": 5,
+        "accuracy": 0.7143
+      },
+      {
+        "category": "thai_government",
+        "total": 8,
+        "correct": 8,
+        "accuracy": 1.0
+      },
+      {
+        "category": "thai_services",
+        "total": 3,
+        "correct": 3,
+        "accuracy": 1.0
+      },
+      {
+        "category": "thai_university",
+        "total": 10,
+        "correct": 9,
+        "accuracy": 0.9
+      },
+      {
+        "category": "userinfo_obfuscation",
+        "total": 1,
+        "correct": 1,
+        "accuracy": 1.0
+      }
+    ],
+    "misclassified_samples": [
+      {
+        "defanged_url": "hxxps://www[.]cmu[.]ac[.]th/th/academic/program/computer-engineering",
+        "expected": "benign",
+        "predicted": "phishing",
+        "probability": 0.674181,
+        "category": "thai_university",
+        "note": "Chiang Mai University program"
+      },
+      {
+        "defanged_url": "hxxps://docs[.]streamlit[.]io/develop/api-reference/execution-flow/st[.]fragment",
+        "expected": "benign",
+        "predicted": "phishing",
+        "probability": 0.941319,
+        "category": "developer_docs",
+        "note": "Streamlit official documentation"
+      },
+      {
+        "defanged_url": "hxxps://docs[.]python[.]org/3/library/ipaddress[.]html#ipaddress[.]IPv4Address[.]is_global",
+        "expected": "benign",
+        "predicted": "phishing",
+        "probability": 0.702821,
+        "category": "developer_docs",
+        "note": "Python stdlib documentation with anchor"
+      },
+      {
+        "defanged_url": "hxxps://developers[.]cloudflare[.]com/workers/configuration/routing/routes/",
+        "expected": "benign",
+        "predicted": "phishing",
+        "probability": 0.81731,
+        "category": "developer_docs",
+        "note": "Cloudflare Workers documentation"
+      },
+      {
+        "defanged_url": "hxxps://thailandpost-parcel-fee[.]pay-now-th[.]site/track/confirm[.]php?id=TH98213",
+        "expected": "phishing",
+        "predicted": "benign",
+        "probability": 0.225994,
+        "category": "thai_brand_impersonation",
+        "note": "Synthetic Thailand Post delivery fee phishing"
+      },
+      {
+        "defanged_url": "hxxps://bualuang-mbanking[.]security-notice[.]shop/update-profile[.]php",
+        "expected": "phishing",
+        "predicted": "benign",
+        "probability": 0.538036,
+        "category": "thai_brand_impersonation",
+        "note": "Synthetic Bangkok Bank Bualuang alert lure"
+      }
+    ]
+  },
+  "acceptance_gates": {
+    "zero_domain_overlap": true,
+    "beats_tfidf_baseline_pr_auc": true,
+    "pr_auc_target_0_90": false,
+    "artifact_under_25mb": true,
+    "artifact_under_10mb_stretch": true,
+    "artifact_under_5mb_compact": true
+  },
+  "caveats_and_limitations": {
+    "base_rate_shift": "Calibrated probabilities reflect the binary phishing prevalence in the historical Kaggle dataset (~17%), not live enterprise email or web traffic.",
+    "url_only_blind_spots": "URL-only lexical models cannot inspect rendered HTML/DOM, credential forms, or compromised legitimate websites/SaaS links (e.g., Google Forms or Notion).",
+    "th_rdap_coverage": "Thai ccTLDs (.th, .co.th, .ac.th, .go.th) lack standard IANA HTTPS RDAP endpoints and are reported explicitly as unsupported_tld."
+  }
+}
