@@ -6,13 +6,14 @@
 
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
 [![LightGBM 4.x](https://img.shields.io/badge/LightGBM-4.x-2DD4BF?style=flat-square)](https://lightgbm.readthedocs.io/)
-[![Streamlit](https://img.shields.io/badge/UI-Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)](https://streamlit.io/)
+[![Streamlit](https://img.shields.io/badge/Live_Demo-Streamlit_Cloud-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)](https://phishing-url-detectorr.streamlit.app/)
 [![Grouped PR-AUC](https://img.shields.io/badge/Grouped_PR--AUC-0.8388-0EA5E9?style=flat-square)](#dataset--evaluation)
 [![Grouped ROC-AUC](https://img.shields.io/badge/Grouped_ROC--AUC-0.9532-6366F1?style=flat-square)](#dataset--evaluation)
 [![Bundle Size](https://img.shields.io/badge/Bundle-1.25_MB_Non--Pickle-111827?style=flat-square)](#model-specification)
 [![Tests](https://img.shields.io/badge/pytest-33_tests-16A34A?style=flat-square)](#testing)
 
 <p>
+  <a href="https://phishing-url-detectorr.streamlit.app/">Live Demo</a> &middot;
   <a href="#overview">Overview</a> &middot;
   <a href="#architecture--pipeline">Architecture</a> &middot;
   <a href="#dataset--evaluation">Evaluation</a> &middot;
@@ -35,6 +36,8 @@
 ## Overview
 
 **Modular Binary Phishing URL Detector** is an offline-first, Thai-font binary **Phishing vs. Benign** URL classifier built as a **Bangkok University (BU) Cybersec Supertech Talent — Admission Portfolio Project**. Designed around strict registrable-domain (`eTLD+1`) isolation to prevent train/test leakage, it combines 45 linear-time lexical/structural URL features with 2 `GroupKFold` Out-of-Fold hashed character n-gram features inside a compact **`1.25 MB` non-pickle serving bundle** (`LightGBM` native INI text + SHA-256-verified NumPy float32 weights + pure-JSON Platt calibration). Every prediction returns model-aligned TreeSHAP explanations in Thai and English, paired with an optional, strictly opt-in SSRF-hardened passive DNS and allowlisted HTTPS RDAP enrichment panel.
+
+> **Live Demo:** [https://phishing-url-detectorr.streamlit.app/](https://phishing-url-detectorr.streamlit.app/)
 
 ### Key Features
 
