@@ -318,4 +318,4 @@ pytest -v --cov=core --cov-report=term-missing
 
 ## Author
 
-**Zhermos** — [github.com/Zhermos](https://github.com/Zhermos) *(Bangkok University Cybersecurity Scholarship Portfolio)*
+**Zedrayami** — [github.com/Zhermos](https://github.com/Zhermos) *(Bangkok University Cybersecurity Scholarship Portfolio)*
